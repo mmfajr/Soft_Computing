@@ -1,0 +1,153 @@
+{% extends "layout.html" %}
+
+{% block theory_content %}
+<div class="alert alert-info">
+  <strong>Traveling Salesperson Problem (TSP)</strong> adalah masalah optimasi klasik: "Diberikan daftar kota, cari rute terpendek untuk mengunjungi setiap kota tepat sekali dan kembali ke awal."
+</div>
+<p>Karena jumlah kemungkinan rute sangat banyak (faktorial), kita menggunakan Algoritma Genetika untuk mencari solusi pendekatan yang baik dalam waktu singkat.</p>
+{% endblock %}
+
+{% block content %}
+
+<section class="content-section-card mb-4">
+    <div class="d-flex align-items-center mb-3">
+        <h2 class="mb-0 me-3"><i class="bi bi-map me-2"></i>Konsep: Optimasi Rute TSP</h2>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-6">
+            <ul class="small">
+                <li class="mb-2"><strong>Individu (Kromosom):</strong> Representasi urutan kota. <br>Contoh: <code>[A, C, B, D]</code> berarti A → C → B → D → A.</li>
+                <li class="mb-2"><strong>Fitness:</strong> Kebalikan dari Jarak Total (1/Jarak). Semakin pendek jarak, semakin tinggi fitness.</li>
+                <li class="mb-2"><strong>Seleksi Tournament:</strong> Mengambil acak beberapa rute, yang terpendek yang jadi induk.</li>
+            </ul>
+        </div>
+        <div class="col-md-6">
+            <ul class="small">
+                <li class="mb-2"><strong>Ordered Crossover (OX):</strong> Teknik silang khusus agar tidak ada kota ganda atau kota hilang saat menggabungkan rute orang tua.</li>
+                <li class="mb-2"><strong>Swap Mutation:</strong> Menukar posisi dua kota secara acak untuk mencegah solusi terjebak di optimum lokal.</li>
+                <li class="mb-2"><strong>Elitism:</strong> Rute terbaik selalu disimpan.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <section class="content-section-card">
+            <h4 class="mb-3">Parameter TSP</h4>
+            <form method="POST">
+                <div class="mb-2"><label>Populasi</label><input type="number" name="pop_size" class="form-control" value="50"></div>
+                <div class="mb-2"><label>Generasi</label><input type="number" name="generations" class="form-control" value="100"></div>
+                <div class="mb-2"><label>Tournament K</label><input type="number" name="tournament_k" class="form-control" value="5"></div>
+                <div class="mb-2"><label>Crossover</label><input type="number" name="crossover_rate" step="0.1" class="form-control" value="0.8"></div>
+                <div class="mb-2"><label>Mutasi</label><input type="number" name="mutation_rate" step="0.1" class="form-control" value="0.2"></div>
+                <div class="mb-2"><label>Elite Size</label><input type="number" name="elite_size" class="form-control" value="2"></div>
+                <button type="submit" class="btn btn-primary w-100 mt-3"><i class="bi bi-search me-2"></i>Cari Rute Tercepat</button>
+            </form>
+        </section>
+    </div>
+
+    <div class="col-lg-8">
+        <section class="content-section-card h-100 text-center">
+            <h4 class="mb-3"><i class="bi bi-geo-alt me-2"></i>Visualisasi Perbaikan Rute</h4>
+            
+            {% if result %}
+            <div class="position-relative mx-auto" style="width: 100%; max-width: 500px;">
+                <canvas id="tspCanvas" width="500" height="400" class="border rounded bg-white shadow-sm"></canvas>
+                <div class="mt-2 text-muted fw-bold" id="genInfo">Generasi: 0</div>
+            </div>
+            
+            <div class="alert alert-success mt-3">
+                <strong>Jarak Terpendek Ditemukan: {{ result.best_dist }} KM</strong> 
+                <br><small>{{ result.interpretasi }}</small>
+            </div>
+
+            <div class="mt-3 text-start">
+                 <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#logTsp">
+                    Lihat Log Detail
+                </button>
+                <div class="collapse mt-2" id="logTsp">
+                    <pre class="bg-light p-3 border rounded small" style="max-height: 200px; overflow-y: auto;">{{ result.output }}</pre>
+                </div>
+            </div>
+
+            <script>
+                const canvas = document.getElementById('tspCanvas');
+                const ctx = canvas.getContext('2d');
+                const historyData = {{ result.history | safe }};
+                const genInfo = document.getElementById('genInfo');
+                
+                // Setup Koordinat Melingkar (Visualisasi Abstrak)
+                const cities = historyData[0].route;
+                const numCities = cities.length;
+                const radius = 160;
+                const centerX = canvas.width / 2;
+                const centerY = canvas.height / 2;
+                
+                const cityCoords = {};
+                cities.forEach((city, i) => {
+                    const angle = (i / numCities) * 2 * Math.PI - (Math.PI/2); // Mulai dari atas
+                    cityCoords[city] = {
+                        x: centerX + radius * Math.cos(angle),
+                        y: centerY + radius * Math.sin(angle)
+                    };
+                });
+
+                function drawRoute(routeData) {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    
+                    // 1. Gambar Jalur
+                    ctx.beginPath();
+                    ctx.strokeStyle = '#4F46E5';
+                    ctx.lineWidth = 2;
+                    const r = routeData.route;
+                    
+                    ctx.moveTo(cityCoords[r[0]].x, cityCoords[r[0]].y);
+                    for(let i=1; i<r.length; i++) {
+                        ctx.lineTo(cityCoords[r[i]].x, cityCoords[r[i]].y);
+                    }
+                    ctx.closePath(); 
+                    ctx.stroke();
+
+                    // 2. Gambar Kota (Titik)
+                    for(let c in cityCoords) {
+                        ctx.beginPath();
+                        ctx.arc(cityCoords[c].x, cityCoords[c].y, 12, 0, 2*Math.PI);
+                        ctx.fillStyle = '#fff';
+                        ctx.fill();
+                        ctx.strokeStyle = '#111827';
+                        ctx.lineWidth = 2;
+                        ctx.stroke();
+                        
+                        ctx.fillStyle = '#111827';
+                        ctx.font = 'bold 12px Arial';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText(c, cityCoords[c].x, cityCoords[c].y);
+                    }
+                    
+                    genInfo.innerText = `Generasi: ${routeData.gen} | Jarak: ${routeData.distance}`;
+                }
+
+                // Jalankan Animasi
+                let frame = 0;
+                function animate() {
+                    if(frame < historyData.length) {
+                        drawRoute(historyData[frame]);
+                        frame++;
+                        setTimeout(animate, 150); // Kecepatan Animasi
+                    }
+                }
+                animate();
+            </script>
+            {% else %}
+            <div class="py-5 text-muted">
+                <i class="bi bi-map fs-1"></i>
+                <p>Belum ada rute. Masukkan parameter dan klik Cari.</p>
+            </div>
+            {% endif %}
+        </section>
+    </div>
+</div>
+{% endblock %}

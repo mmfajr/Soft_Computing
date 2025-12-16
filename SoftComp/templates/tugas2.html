@@ -1,0 +1,126 @@
+{% extends "layout.html" %}
+
+{% block theory_content %}
+<div class="alert alert-info">
+  <strong>Metode Fuzzy Sugeno</strong> adalah metode inferensi fuzzy di mana output (konsekuen) sistem tidak berupa himpunan fuzzy, melainkan berupa konstanta atau persamaan linear.
+</div>
+<ul>
+    <li>Cocok untuk pemodelan non-linear.</li>
+    <li>Lebih efisien secara komputasi dibanding Mamdani.</li>
+    <li>Output tegas (crisp) didapat dari rata-rata terbobot (Weighted Average).</li>
+</ul>
+{% endblock %}
+
+{% block content %}
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-6">
+        <section class="content-section-card h-100">
+            <h4><i class="bi bi-list-columns-reverse me-2"></i>Variabel Input</h4>
+            <p class="small text-muted">Sistem menilai kualitas tidur berdasarkan dua variabel:</p>
+            <ul class="small">
+                <li>
+                    <strong>Durasi Tidur (Jam):</strong>
+                    <br>• Pendek 
+                    <br>• Cukup 
+                    <br>• Panjang
+                </li>
+                <li class="mt-2">
+                    <strong>Tingkat Stres (0-10):</strong>
+                    <br>• Rendah 
+                    <br>• Sedang 
+                    <br>• Tinggi 
+                </li>
+            </ul>
+        </section>
+    </div>
+    <div class="col-lg-6">
+        <section class="content-section-card h-100">
+            <h4><i class="bi bi-table me-2"></i>Basis Aturan (Rule Base)</h4>
+            <div class="table-responsive small" style="max-height: 200px; overflow-y: auto;">
+                <table class="table table-bordered table-hover mb-0">
+                    <thead class="table-light sticky-top">
+                        <tr><th>IF Durasi</th><th>AND Stres</th><th>THEN Skor</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Pendek</td><td>Tinggi</td><td>20 (Buruk)</td></tr>
+                        <tr><td>Pendek</td><td>Sedang</td><td>40 (Buruk)</td></tr>
+                        <tr><td>Pendek</td><td>Rendah</td><td>50 (Sedang)</td></tr>
+                        <tr><td>Cukup</td><td>Tinggi</td><td>50 (Sedang)</td></tr>
+                        <tr><td>Cukup</td><td>Sedang</td><td>70 (Baik)</td></tr>
+                        <tr><td>Cukup</td><td>Rendah</td><td>85 (Sangat Baik)</td></tr>
+                        <tr><td>Panjang</td><td>Tinggi</td><td>60 (Sedang)</td></tr>
+                        <tr><td>Panjang</td><td>Sedang</td><td>80 (Baik)</td></tr>
+                        <tr><td>Panjang</td><td>Rendah</td><td>100 (Sempurna)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <section class="content-section-card h-100">
+            <h4 class="mb-3"><i class="bi bi-calculator me-2"></i>Simulasi</h4>
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Durasi Tidur (Jam)</label>
+                    <input type="number" name="durasi" class="form-control" step="0.1" value="{{ result.durasi if result else '' }}" required placeholder="Contoh: 6.5">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Tingkat Stres (0-10)</label>
+                    <input type="number" name="stres" class="form-control" step="0.1" value="{{ result.stres if result else '' }}" required placeholder="Contoh: 4">
+                </div>
+                <button type="submit" class="btn btn-primary w-100"><i class="bi bi-play-fill me-1"></i> Hitung Kualitas</button>
+            </form>
+        </section>
+    </div>
+
+    <div class="col-lg-7">
+        <section class="content-section-card h-100">
+            <h4 class="mb-3"><i class="bi bi-bar-chart me-2"></i>Hasil Analisis</h4>
+            {% if result %}
+            <div class="text-center mb-4 p-3 bg-light rounded border">
+                <h6 class="text-muted text-uppercase small">Skor Kualitas Tidur</h6>
+                <h1 class="display-4 fw-bold text-primary mb-0">{{ result.z_final }}</h1>
+                <span class="badge bg-warning text-dark fs-6 mt-2">{{ result.emoji }} {{ result.kategori }}</span>
+                <p class="text-muted small mt-2 mb-0">{{ result.penjelasan }}</p>
+            </div>
+
+            <h6 class="text-muted border-bottom pb-2 mb-3">Derajat Keanggotaan (Visualisasi Fuzzifikasi)</h6>
+            
+            <div class="mb-3">
+                <div class="d-flex justify-content-between small mb-1">
+                    <span>Durasi Tidur ({{ result.durasi }} jam)</span>
+                    <span class="text-muted">Pendek | Cukup | Panjang</span>
+                </div>
+                <div class="progress" style="height: 25px;">
+                    {% if result.μ_pendek > 0 %}<div class="progress-bar bg-danger" style="width: {{ result.μ_pendek * 100 }}%">{{ result.μ_pendek }}</div>{% endif %}
+                    {% if result.μ_cukup > 0 %}<div class="progress-bar bg-success" style="width: {{ result.μ_cukup * 100 }}%">{{ result.μ_cukup }}</div>{% endif %}
+                    {% if result.μ_panjang > 0 %}<div class="progress-bar bg-info" style="width: {{ result.μ_panjang * 100 }}%">{{ result.μ_panjang }}</div>{% endif %}
+                </div>
+            </div>
+
+            <div class="mb-3">
+                 <div class="d-flex justify-content-between small mb-1">
+                    <span>Tingkat Stres (Skor {{ result.stres }})</span>
+                    <span class="text-muted">Rendah | Sedang | Tinggi</span>
+                </div>
+                <div class="progress" style="height: 25px;">
+                    {% if result.μ_rendah > 0 %}<div class="progress-bar bg-success" style="width: {{ result.μ_rendah * 100 }}%">{{ result.μ_rendah }}</div>{% endif %}
+                    {% if result.μ_sedang > 0 %}<div class="progress-bar bg-warning" style="width: {{ result.μ_sedang * 100 }}%">{{ result.μ_sedang }}</div>{% endif %}
+                    {% if result.μ_tinggi > 0 %}<div class="progress-bar bg-danger" style="width: {{ result.μ_tinggi * 100 }}%">{{ result.μ_tinggi }}</div>{% endif %}
+                </div>
+            </div>
+            {% else %}
+            <div class="text-center text-muted py-5">
+                <i class="bi bi-arrow-left-circle fs-1"></i>
+                <p>Masukkan data di panel kiri.</p>
+            </div>
+            {% endif %}
+        </section>
+    </div>
+</div>
+
+{% endblock %}

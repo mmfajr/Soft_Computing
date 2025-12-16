@@ -1,0 +1,130 @@
+/* === FONT & WARNA DASAR === */
+:root {
+    --font-main: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+    --color-accent: #4F46E5;        
+    --color-accent-light: #EEF2FF;  
+    
+    --bg-page: #FFFFFF;             
+    --bg-grad-light: #F0F9FF;    
+    
+    --bg-card: rgba(255, 255, 255, 0.9);
+    --text-primary: #111827;       
+    --text-secondary: #4B5563;    
+    --border-color: #E5E7EB;      
+    --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.07), 0 5px 10px -5px rgba(0, 0, 0, 0.04);
+    --shadow-card-hover: 0 20px 35px -10px rgba(0, 0, 0, 0.1), 0 10px 20px -10px rgba(0, 0, 0, 0.08);
+}
+
+body {
+    font-family: var(--font-main);
+    color: var(--text-secondary);
+    
+    background-color: var(--bg-page);
+    
+    background-image: radial-gradient(ellipse at 50% 0%, var(--bg-grad-light) 0%, var(--bg-page) 80%);
+    
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.custom-container {
+    max-width: 900px;
+}
+
+.custom-navbar.floating-nav {
+    position: sticky;
+    top: 1.5rem; 
+    z-index: 1020;
+    
+    background: var(--bg-card);
+    backdrop-filter: blur(10px); 
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 9999px;
+    box-shadow: var(--shadow-card);
+    
+    width: 100%;
+    padding: 0.5rem 1rem;
+    align-items: center;
+}
+
+.custom-navbar .navbar-brand {
+    color: var(--text-primary);
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding-left: 0.5rem;
+}
+
+.custom-navbar .navbar-nav {
+    flex-direction: row;
+}
+
+.custom-navbar .nav-link {
+    color: var(--text-secondary);
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.4rem 1rem;
+    border-radius: 9999px;
+    margin: 0 0.25rem;
+    transition: all 0.2s ease;
+}
+
+.custom-navbar .nav-link:hover {
+    color: var(--text-primary);
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.custom-navbar .nav-link.active {
+    color: var(--color-accent);
+    background-color: var(--color-accent-light);
+    font-weight: 600;
+}
+
+
+.main-content-area {
+    padding-top: 1rem; 
+}
+
+.page-title {
+    font-weight: 700;
+    font-size: 2.5rem;
+    color: var(--text-primary);
+}
+
+.content-section-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 1.25rem; 
+    box-shadow: var(--shadow-card);
+    padding: 2.5rem;
+    transition: all 0.3s ease-in-out;
+}
+
+.content-section-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-card-hover); 
+}
+
+
+.content-section-card h2 {
+    font-weight: 600;
+    font-size: 1.6rem;
+    color: var(--text-primary);
+    margin-bottom: 1.25rem;
+}
+
+.content-section-card p,
+.content-section-card ul,
+.content-section-card ol {
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+}
+
+.content-section-card strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}

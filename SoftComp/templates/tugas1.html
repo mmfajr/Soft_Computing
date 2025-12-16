@@ -1,0 +1,79 @@
+{% extends "layout.html" %}
+
+{% block theory_content %}
+<div class="alert alert-info">
+  <strong>Soft Computing</strong> adalah pendekatan komputasi yang menoleransi ketidakpastian, ketidaktepatan, dan kebenaran parsial untuk mencapai solusi yang mudah ditangani, kuat, dan murah.
+</div>
+<p>Berbeda dengan Hard Computing yang menuntut presisi matematis absolut, Soft Computing meniru kemampuan pikiran manusia dalam menangani ambiguitas.</p>
+{% endblock %}
+
+{% block content %}
+
+<section id="pengertian" class="content-section-card mb-4">
+  <h2><i class="bi bi-lightbulb me-2"></i>1. Pengertian Soft Computing</h2>
+  <p>
+    <strong>Soft Computing</strong> adalah sebuah pendekatan dalam ilmu komputer yang berfokus pada pemecahan masalah komputasi yang kompleks, ambigu, dan tidak pasti (memiliki <i>imprecision</i> dan <i>uncertainty</i>), di mana solusi yang "cukup baik" atau mendekati optimal sudah dapat diterima.
+  </p>
+  <p>
+    Istilah ini sering dikontraskan dengan <strong>Hard Computing</strong> (komputasi tradisional) yang menuntut presisi, kepastian, dan solusi yang 100% optimal (deterministik).
+  </p>
+  
+  <div class="row mt-3">
+    <div class="col-md-6">
+      <div class="p-3 border rounded bg-light h-100">
+        <h6 class="fw-bold text-danger"><i class="bi bi-box me-2"></i>Hard Computing</h6>
+        <ul class="small mb-0">
+            <li>Logika Biner (0 atau 1)</li>
+            <li>Presisi Matematis Mutlak</li>
+            <li>Model Analitis Kaku</li>
+            <li>Contoh: Kalkulator, Database SQL</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="p-3 border rounded bg-light h-100">
+        <h6 class="fw-bold text-primary"><i class="bi bi-flower1 me-2"></i>Soft Computing</h6>
+        <ul class="small mb-0">
+            <li>Logika Fuzzy (Derajat Kebenaran)</li>
+            <li>Toleransi Ketidakpastian</li>
+            <li>Meniru Intuisi/Biologi</li>
+            <li>Contoh: Pengenalan Wajah, Prediksi Cuaca</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="row g-4">
+  <div class="col-md-6">
+    <section id="fuzzy" class="content-section-card h-100">
+      <h2><i class="bi bi-filter-circle me-2"></i>2. Logika Fuzzy</h2>
+      <p>
+        <strong>Logika Fuzzy</strong> adalah perluasan dari logika Boolean. Jika Boolean hanya mengenal "Hitam/Putih", Fuzzy memungkinkan adanya "Abu-abu" atau <strong>derajat kebenaran</strong> (0 s/d 1).
+      </p>
+      <div class="alert alert-secondary py-2 small">
+        <strong>Contoh Suhu:</strong>
+        <br>• Boolean: 25°C = DINGIN (1), 26°C = PANAS (0).
+        <br>• Fuzzy: 25.5°C = 0.7 DINGIN dan 0.3 PANAS.
+      </div>
+      <p class="small text-muted">Berguna untuk sistem kontrol (AC, Mesin Cuci) yang meniru perasaan manusia.</p>
+    </section>
+  </div>
+
+  <div class="col-md-6">
+    <section id="nn" class="content-section-card h-100">
+      <h2><i class="bi bi-share me-2"></i>3. Neural Network</h2>
+      <p>
+        <strong>Jaringan Saraf Tiruan (ANN)</strong> adalah model yang terinspirasi dari otak manusia. Terdiri dari neuron buatan yang saling terhubung.
+      </p>
+      <ol class="small">
+        <li><strong>Input Layer:</strong> Menerima data mentah.</li>
+        <li><strong>Hidden Layer:</strong> Memproses fitur (Deep Learning).</li>
+        <li><strong>Output Layer:</strong> Hasil prediksi.</li>
+      </ol>
+      <p class="small text-muted">Sangat kuat untuk pola kompleks seperti mengenali gambar atau suara.</p>
+    </section>
+  </div>
+</div>
+
+{% endblock %}
